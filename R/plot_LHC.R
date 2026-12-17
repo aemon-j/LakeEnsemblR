@@ -85,7 +85,7 @@ plot_LHC <- function(config_file, model, res_files, qual_met = "rmse", best_quan
     # plot all available parameters
     for (p in c(met_pars, kw_pars, model_pars[[m]])) {
 
-      ret_l[[m]][[p]] <-  ggplot(res[[m]]) + geom_point(aes_string(x = p, y = qual_met)) +
+      ret_l[[m]][[p]] <-  ggplot(res[[m]]) + geom_point(aes(x = .data[[!!p]], y = .data[[qual_met]])) +
         scale_color_gradient(low="green", high="red") +
         ggtitle(paste0("Scatterplot of ", p, " for model ", m))
       
@@ -107,10 +107,10 @@ plot_LHC <- function(config_file, model, res_files, qual_met = "rmse", best_quan
         vjustvar = 1)
       
       ret_l[[m]][[paste0("dist_", p)]] <- ggplot(best_l[[m]]) +
-        geom_histogram(aes_string(x = p, y = "..density.."), color="black", fill="white") + 
-        geom_density(aes_string(x = p), alpha=.2, fill="#FF6666") +
+        geom_histogram(aes(x = .data[[!!p]], y = after_stat(density)), color="black", fill="white") + 
+        geom_density(aes(x = .data[[!!p]]), alpha=.2, fill="#FF6666") +
         xlim(c(min(res[[m]][[p]]), max(res[[m]][[p]]))) +
-        geom_vline(aes_string(xintercept = best_par), color = "blue", linetype="dashed", size=1,
+        geom_vline(xintercept = best_par, color = "blue", linetype="dashed", size=1,
                    show.legend = TRUE) + 
         geom_label(data=annotations,aes(x = xpos, y = ypos, hjust = hjustvar, vjust = vjustvar,
                                        label = annotateText), color = "blue") + 
